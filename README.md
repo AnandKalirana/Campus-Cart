@@ -36,7 +36,7 @@ TEST_DATABASE_URL=postgresql://... AUTH_SECRET=<32+ chars> npm test   # + DB int
 Point `TEST_DATABASE_URL` at a disposable database created with `prisma migrate deploy`.
 
 ## Scripts
-`dev` · `build` · `start` · `lint` · `typecheck` · `db:migrate` · `db:deploy` · `db:seed` · `db:studio`
+`dev` · `build` · `start` · `lint` · `typecheck` · `db:migrate` · `db:deploy` · `db:seed` · `db:studio` · `mail:test`
 
 ## Status
 Not launch-ready. The full, honest checklist (what is verified, what is not) is in [`docs/PRELAUNCH_REPORT.md`](docs/PRELAUNCH_REPORT.md).
