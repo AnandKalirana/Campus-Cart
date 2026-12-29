@@ -2,6 +2,8 @@
 
 Student-to-student marketplace. *Less spending. More living.*
 
+**Live site: https://campuscart-beta.vercel.app/** (hosted on Vercel, database and photo storage on Neon)
+
 `/` is the marketplace itself. Browsing, search, categories and product pages need no account. Login is required only to sell, contact a seller, keep a wishlist, send purchase requests and manage an account.
 
 ## Stack
@@ -39,25 +41,25 @@ Point `TEST_DATABASE_URL` at a disposable database created with `prisma migrate 
 `dev` · `build` · `start` · `lint` · `typecheck` · `db:migrate` · `db:deploy` · `db:seed` · `db:studio` · `mail:test`
 
 ## Status
-Not launch-ready. The full, honest checklist (what is verified, what is not) is in [`docs/PRELAUNCH_REPORT.md`](docs/PRELAUNCH_REPORT.md).
+Deployed at https://campuscart-beta.vercel.app/, but not yet signed off as launch-ready. The full, honest checklist (what is verified, what is not) is in [`docs/PRELAUNCH_REPORT.md`](docs/PRELAUNCH_REPORT.md).
 
 | Area | State |
 |---|---|
 | Marketplace: browse, search, filters, campus picker, product pages | Built. The header campus picker is saved in a `cc_campus` cookie and filters browse and the home page on the server. |
-| Auth: sign-up, login, email verification, password reset | Built. Shared Postgres rate limits and Cloudflare Turnstile on login and sign-up (Turnstile not yet tested against real Cloudflare). |
-| Listings: create, edit, pause, mark sold, remove, photos | Built. Photo upload against Neon storage not yet verified end to end. |
+| Auth: sign-up, login, email verification, password reset | Built. Shared Postgres rate limits and Cloudflare Turnstile on login and sign-up (Turnstile keys are configured in production; the widget has not been tested end to end by the automated checks). |
+| Listings: create, edit, pause, mark sold, remove, photos | Built. Photo upload was tested by the owner against Neon storage. |
 | Wishlist, messaging | Built. |
 | Purchase requests (no payments) | Built. Buyer sees Sent, Seen by seller, Accepted, Deal done (or Declined, Item sold, Listing removed). Seller accepts or declines from the dashboard. |
 | Account export and self-service deletion | Built (profile page). |
 | Admin and moderation | Built (Phase 6). |
-| Email delivery | Drivers for Resend and Brevo built and unit-tested with a fake provider. **No real email sent yet.** |
+| Email delivery | Drivers for Resend and Brevo built and unit-tested with a fake provider. Brevo is configured in production; real delivery has not been independently verified here (run `npm run mail:test`, see [`docs/EMAIL_SETUP.md`](docs/EMAIL_SETUP.md)). |
 | Tests and CI | 126 automated tests (unit + real-Postgres integration) and a CI pipeline (migrations, drift check, typecheck, lint, tests, build, `npm audit`, gitleaks). No committed end-to-end suite. |
 | Performance, monitoring, backups | Not measured / not configured. |
 
 The homepage shows clearly labelled **sample data** (`src/lib/catalog.ts`) only while the whole marketplace has no live listings.
 
 ## Documentation
-[`docs/SECURITY.md`](docs/SECURITY.md) · [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) · [`docs/RATE_LIMITING.md`](docs/RATE_LIMITING.md) · [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) · [`docs/PRELAUNCH_REPORT.md`](docs/PRELAUNCH_REPORT.md)
+[`docs/SECURITY.md`](docs/SECURITY.md) · [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) · [`docs/RATE_LIMITING.md`](docs/RATE_LIMITING.md) · [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) · [`docs/PRELAUNCH_REPORT.md`](docs/PRELAUNCH_REPORT.md) · [`docs/GO_LIVE.md`](docs/GO_LIVE.md) · [`docs/EMAIL_SETUP.md`](docs/EMAIL_SETUP.md) · [`docs/SUBMISSION.md`](docs/SUBMISSION.md)
 
 ## Admin and moderation (Phase 6)
 

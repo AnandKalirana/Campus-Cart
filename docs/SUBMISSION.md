@@ -12,7 +12,7 @@ Checked against the code in this repository on 2026-12-04. "Evidence" is where t
 | Wishlist or saved items | Done | `/wishlist`, `src/services/wishlist-service.ts` |
 | Dashboard where users manage their own listings | Done | `/dashboard`, `/dashboard/listings`, `/sell/[id]/edit` (edit, pause, mark sold, remove) |
 | **Skills: full-stack architecture, auth, database design, file uploads, deployment** | Code: done. **Deployment: not confirmed** | See section 3 |
-| Live deployed link | **Not confirmed. GitHub shows no deployment** | `docs/GO_LIVE.md` |
+| Live deployed link | https://campuscart-beta.vercel.app/ (reported live by the owner) | `docs/GO_LIVE.md` |
 | Public code repository | Done (repository is public) | See the checklist below |
 
 Beyond the brief: admin and moderation, reporting, account export and deletion, rate limiting, Turnstile bot protection, audit log, security headers, CI with secret scanning and dependency audit.
